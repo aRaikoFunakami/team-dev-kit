@@ -5,7 +5,7 @@ description: GitHub を操作するとき（Issue の起票・閲覧、PR 作成
 
 <!--
 概要: GitHub 運用契約 skill。Issue 要否・branch/PR 規約・default ブランチ push の委譲・worktree での着手・closing keyword・PR 作成後の自己レビューを与える。
-旧 instructions 配下の GitHub 運用契約を移植したもの。GitHub 操作のたびに参照する。
+GitHub 操作のたびに参照する。
 -->
 
 # GitHub 運用ルール
@@ -171,7 +171,9 @@ worktree は **別ディレクトリに別ブランチを同時チェックア�
 複製）。default ブランチを起動したまま feature を別 dir で開発でき、stash 不要で並行作業できる。
 AI エージェントを並列実行する場合も worktree が前提になる（Agent tool の `isolation: "worktree"` がこれを使う）。
 
-**置き場規約:** リポジトリ外の固定 dir `../worktrees/<branch>` に集約する（リポジトリ内を汚さない）。
+**置き場規約:** リポジトリ外の固定 dir `../worktrees/` に集約する（リポジトリ内を汚さない）。
+dir 名はブランチ名から `<type>/` を除いた部分にする（`bugfix/123-login-crash` → `../worktrees/123-login-crash`、
+Issue を省いた `docs/readme-wording` → `../worktrees/readme-wording`）。
 
 ```bash
 # 起点は必ず origin/<default> を最新化して指定する（未 push のローカル default から分岐しない）。
@@ -204,7 +206,7 @@ git fetch origin
 git worktree add ../worktrees/<name> -b feature/<name> "origin/$BASE"
 git -C ../worktrees/<name> push -u origin feature/<name>
 git fetch origin
-git worktree add ../worktrees/<name>-<issue> -b feature/<name>-<issue>-<desc> origin/feature/<name>
+git worktree add ../worktrees/<name>-<issue>-<desc> -b feature/<name>-<issue>-<desc> origin/feature/<name>
 ```
 
 - Task ブランチは `feature/<name>-<issue>-<desc>`（`-` 区切り）。`/` 階層は `feature/<name>` と D/F 衝突して
