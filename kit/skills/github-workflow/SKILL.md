@@ -172,7 +172,7 @@ worktree は **別ディレクトリに別ブランチを同時チェックア�
 AI エージェントを並列実行する場合も worktree が前提になる（Agent tool の `isolation: "worktree"` がこれを使う）。
 
 **置き場規約:** リポジトリ外の固定 dir `../worktrees/` に集約する（リポジトリ内を汚さない）。
-dir 名はブランチ名から `<type>/` を除いた部分にする（`fix/123-login-crash` → `../worktrees/123-login-crash`、
+dir 名はブランチ名から `<type>/` を除いた部分にする（`bugfix/123-login-crash` → `../worktrees/123-login-crash`、
 Issue を省いた `docs/readme-wording` → `../worktrees/readme-wording`）。
 
 ```bash
