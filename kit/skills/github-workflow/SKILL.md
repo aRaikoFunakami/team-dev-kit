@@ -5,7 +5,7 @@ description: GitHub を操作するとき（Issue の起票・閲覧、PR 作成
 
 <!--
 概要: GitHub 運用契約 skill。Issue 要否・branch/PR 規約・default ブランチ push の委譲・worktree での着手・closing keyword・PR 作成後の自己レビューを与える。
-旧 instructions 配下の GitHub 運用契約を移植したもの。GitHub 操作のたびに参照する。
+GitHub 操作のたびに参照する。
 -->
 
 # GitHub 運用ルール
