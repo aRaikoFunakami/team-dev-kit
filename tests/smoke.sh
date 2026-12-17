@@ -154,6 +154,13 @@ chk "IP: 回答済みの調査不能は解決済みにする" "grep -q '回答�
 chk "IP: 計画レビューは1回"            "grep -q '計画レビュー: 済' '$IP'"
 chk "IP: repo 固有の §参照が無い"      "! grep -q 'AGENTS.md §' '$IP'"
 chk "contract: issue-to-pr を列挙"     "grep -q 'issue-to-pr' '$ROOT/kit/framework/contract.md'"
+# 修正案の前に副作用と根本原因を確かめる（#44）。契約が定め、review-loop と issue-to-pr が参照する
+RL="$ROOT/kit/skills/review-loop/SKILL.md"
+chk "contract: 修正案の前の確認の節"   "grep -q '## 5. 修正案を出す前の確認' '$ROOT/kit/framework/contract.md'"
+chk "RL: 問い3 で原因の箇所も候補"     "grep -q '害の原因の箇所での修正も含める' '$RL'"
+chk "RL: 原因の箇所はついでに当たらない" "grep -q 'ついでに当たらない' '$RL'"
+chk "IP: 副作用と根本原因は種別によらず" "grep -q '副作用と根本原因の確認（Issue 種別によらず適用）' '$IP'"
+chk "IP: Ready 判定で欠落を差し戻す"  "grep -q '「副作用」「根本原因」が理由なく欠けていれば' '$IP'"
 # Issue テンプレ 3 種に検証単位節（github-workflow が bugfix/hotfix も束ね可と明記する整合）
 chk "FT: feature 検証単位節"          "grep -q '## 検証単位 (feature)' '$TPL/feature.md'"
 chk "FT: bug 検証単位節"              "grep -q '## 検証単位 (feature)' '$TPL/bug.md'"
