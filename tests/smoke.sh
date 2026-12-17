@@ -160,7 +160,7 @@ chk "contract: 修正案の前の確認の節"   "grep -q '## 5. 修正案を出
 chk "RL: 問い3 で原因の箇所も候補"     "grep -q '害の原因の箇所での修正も含める' '$RL'"
 chk "RL: 原因の箇所はついでに当たらない" "grep -q 'ついでに当たらない' '$RL'"
 chk "IP: 副作用と根本原因は種別によらず" "grep -q '副作用と根本原因の確認（Issue 種別によらず適用）' '$IP'"
-chk "IP: Ready 判定で欠落を差し戻す"  "grep -q '「副作用」「根本原因」が欠けていれば' '$IP'"
+chk "IP: Ready 判定で欠落を差し戻す"  "grep -q '「副作用」「根本原因」が理由なく欠けていれば' '$IP'"
 # Issue テンプレ 3 種に検証単位節（github-workflow が bugfix/hotfix も束ね可と明記する整合）
 chk "FT: feature 検証単位節"          "grep -q '## 検証単位 (feature)' '$TPL/feature.md'"
 chk "FT: bug 検証単位節"              "grep -q '## 検証単位 (feature)' '$TPL/bug.md'"
